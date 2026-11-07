@@ -2,6 +2,7 @@ package com.example.beiruttransit.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -39,6 +40,12 @@ fun AppNav() {
                     icon = { Icon(Icons.Default.Favorite, contentDescription = null) },
                     label = { Text("Saved") }
                 )
+                NavigationBarItem(
+                    selected = route == "lines" || route == "detail/{id}",
+                    onClick = { goTo(navController, "lines") },
+                    icon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = null) },
+                    label = { Text("Lines") }
+                )
             }
         }
     ) { padding ->
@@ -50,6 +57,21 @@ fun AppNav() {
             }
             composable("saved") {
                 SavedScreen(viewModel, screenModifier)
+            }
+            composable("lines") {
+                LinesScreen(
+                    viewModel = viewModel,
+                    onOpenLine = { id -> navController.navigate("detail/$id") },
+                    modifier = screenModifier
+                )
+            }
+            composable("detail/{id}") { entry ->
+                LineDetailScreen(
+                    viewModel = viewModel,
+                    lineId = entry.arguments?.getString("id") ?: "",
+                    onBack = { navController.popBackStack() },
+                    modifier = screenModifier
+                )
             }
         }
     }
