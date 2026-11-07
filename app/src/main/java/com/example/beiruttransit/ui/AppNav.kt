@@ -2,6 +2,7 @@ package com.example.beiruttransit.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -32,6 +33,12 @@ fun AppNav() {
                     icon = { Icon(Icons.Default.Search, contentDescription = null) },
                     label = { Text("Planner") }
                 )
+                NavigationBarItem(
+                    selected = route == "saved",
+                    onClick = { goTo(navController, "saved") },
+                    icon = { Icon(Icons.Default.Favorite, contentDescription = null) },
+                    label = { Text("Saved") }
+                )
             }
         }
     ) { padding ->
@@ -40,6 +47,9 @@ fun AppNav() {
         NavHost(navController = navController, startDestination = "planner") {
             composable("planner") {
                 PlannerScreen(viewModel, screenModifier)
+            }
+            composable("saved") {
+                SavedScreen(viewModel, screenModifier)
             }
         }
     }
