@@ -61,14 +61,14 @@ fun AppNav() {
             composable("lines") {
                 LinesScreen(
                     viewModel = viewModel,
-                    onOpenLine = { id -> navController.navigate("detail/$id") },
+                    onOpenLine = { index -> navController.navigate("detail/$index") },
                     modifier = screenModifier
                 )
             }
             composable("detail/{id}") { entry ->
                 LineDetailScreen(
                     viewModel = viewModel,
-                    lineId = entry.arguments?.getString("id") ?: "",
+                    lineIndex = entry.arguments?.getString("id")?.toInt() ?: 0,
                     onBack = { navController.popBackStack() },
                     modifier = screenModifier
                 )

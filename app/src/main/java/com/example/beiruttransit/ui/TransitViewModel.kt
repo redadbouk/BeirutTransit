@@ -70,7 +70,7 @@ class TransitViewModel(app: Application) : AndroidViewModel(app) {
         storage.save(savedTrips)
     }
 
-    fun findLine(id: String): Line? {
-        return lines.find { it.id == id }
+    fun findLine(index: Int): Line? {
+        return lines.getOrNull(index)
     }
 }

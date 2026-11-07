@@ -6,7 +6,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.GET
 
-const val BASE_URL = "https://YOUR-ID.mockapi.io/api/v1/"
+const val BASE_URL = "https://6aef4a8cb9925b27ce16cba4.mockapi.io/"
 
 interface TransitApi {
     @GET("lines")

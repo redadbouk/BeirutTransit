@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LineDetailScreen(
     viewModel: TransitViewModel,
-    lineId: String,
+    lineIndex: Int,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val line = viewModel.findLine(lineId)
+    val line = viewModel.findLine(lineIndex)
 
     Column(modifier = modifier.padding(16.dp)) {
         TextButton(onClick = onBack) {
